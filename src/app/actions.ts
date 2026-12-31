@@ -23,7 +23,6 @@ export async function addPreuser(prevState: any, formData: FormData) {
   const { error } = await supabase
     .from('preuser')
     .insert([{ email: validatedFields.data.email }])
-    .select()
 
   if (error) {
     console.error('Error inserting email:', error)
