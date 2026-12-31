@@ -1,5 +1,5 @@
 'use client'
-import { Bike, Dumbbell, Shirt, Monitor, Heart, LucideIcon } from "lucide-react"
+import { Bike, Dumbbell, Heart, LucideIcon } from "lucide-react"
 import { Card } from "@/components/ui/card"
 
 interface EssentialServicesProps {
@@ -16,8 +16,6 @@ const services: Service[] = [
   { icon: Bike, title: "Bike Rentals", description: "Explore the city" },
   { icon: Dumbbell, title: "Gyms", description: "Stay fit anywhere" },
   { icon: Heart, title: "Healthcare", description: "Medical care & emergency" },
-  { icon: Shirt, title: "Laundry", description: "Clean clothes, easy" },
-  { icon: Monitor, title: "IT Support", description: "Tech when you need it" },
 ]
 
 export default function EssentialServices({ className = "" }: EssentialServicesProps) {
@@ -26,7 +24,7 @@ export default function EssentialServices({ className = "" }: EssentialServicesP
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold text-gray-900 mb-8">Essential Services</h2>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
           {services.map((service, index) => {
             const IconComponent = service.icon
             return (
@@ -40,10 +38,6 @@ export default function EssentialServices({ className = "" }: EssentialServicesP
                     window.open("/gym", '_blank')
                   } else if(service.title === "Healthcare") {
                     window.open("/healthcare", '_blank')
-                  } else if(service.title === "Laundry") {
-                    window.open("/laundry", '_blank')
-                  } else if(service.title === "IT Support") {
-                    window.open("/it-support", '_blank')
                   }
                 }}
               >

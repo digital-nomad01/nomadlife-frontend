@@ -1,5 +1,4 @@
 "use client"
-import { Button } from "@/components/ui/button"
 import Link from "next/link"
 
 interface HeaderProps {
@@ -58,14 +57,7 @@ export default function Header({ className = "" }: HeaderProps) {
               </a>
             </nav>
           </div>
-          <div className="flex items-center space-x-4">
-            <Button variant="ghost" className="text-gray-700">
-              Sign In
-            </Button>
-            <Button className="bg-coral-500 hover:bg-coral-600 text-white">
-              Sign Up
-            </Button>
-          </div>
+          {/* Sign In / Sign Up hidden until accounts exist (after relaunch). */}
         </div>
       </div>
     </header>
