@@ -56,14 +56,6 @@ export default function Footer() {
         <div>
           <h3 className="font-semibold mb-4">Community</h3>
           <ul className="space-y-2 text-gray-400">
-            <li className="flex items-center space-x-2">
-              <span className="hover:text-white cursor-not-allowed opacity-60">
-                Blog
-              </span>
-              <Badge variant="outline" className="text-xs bg-blue-900 text-blue-300 border-blue-700">
-                Coming Soon
-              </Badge>
-            </li>
             <li>
               <Button
                 variant="ghost"
