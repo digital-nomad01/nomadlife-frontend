@@ -807,3 +807,45 @@ export async function submitWorkspaceReview(data: ReviewData): Promise<{ success
     return { success: false, error: 'An unexpected error occurred. Please try again.' }
   }
 }
+// Answers to the one-tap "What do you need to know before working here?"
+// question on each listing. Saved to listing_needs, which visitors can add
+// to but never read.
+const LISTING_NEED_OPTIONS = [
+  'wifi_speed',
+  'backup_power',
+  'price',
+  'quiet',
+  'hours',
+  'other',
+] as const
+
+export async function submitListingNeed(input: {
+  spaceId: string
+  need: string
+  detail?: string
+}): Promise<{ success: boolean; error?: string }> {
+  const schema = z.object({
+    spaceId: z.string().uuid(),
+    need: z.enum(LISTING_NEED_OPTIONS),
+    detail: z.string().trim().max(200).optional(),
+  })
+  const parsed = schema.safeParse(input)
+  if (!parsed.success) {
+    return { success: false, error: 'Please pick one of the options.' }
+  }
+
+  const { spaceId, need, detail } = parsed.data
+  const { error } = await supabase.from('listing_needs').insert([
+    {
+      space_id: spaceId,
+      need,
+      detail: need === 'other' && detail ? detail : null,
+    },
+  ])
+
+  if (error) {
+    console.error('Error saving listing need:', error)
+    return { success: false, error: 'Something went wrong. Please try again.' }
+  }
+  return { success: true }
+}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, Suspense } from 'react'
+import { trackEvent } from '@/lib/analytics'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { Space } from '@/types/space'
 import SpaceCard from '@/components/space-card'
@@ -110,6 +111,14 @@ function SpacesContent() {
     router.replace(`/spaces${url}`, { scroll: false })
   }, [currentPage, searchTerm, spaceType, router])
 
+  // Count area searches once the visitor stops typing for a second
+  useEffect(() => {
+    const term = searchTerm.trim()
+    if (!term) return
+    const timer = setTimeout(() => trackEvent('filter_area', { search_term: term.slice(0, 50) }), 1000)
+    return () => clearTimeout(timer)
+  }, [searchTerm])
+
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE)
 
   const handleSearch = (value: string) => {
@@ -118,6 +127,7 @@ function SpacesContent() {
   }
 
   const handleTypeFilter = (type: string) => {
+    trackEvent('filter_type', { space_type: type || 'all' })
     setSpaceType(type)
     setCurrentPage(1) // Reset to first page when filtering
   }

@@ -59,3 +59,5 @@ const LIST_YOUR_SPACE_BODY = [
 export const LIST_YOUR_SPACE_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
   LIST_YOUR_SPACE_SUBJECT
 )}&body=${encodeURIComponent(LIST_YOUR_SPACE_BODY)}`
+
+export const SITE_URL = "https://nomadlife.live"
