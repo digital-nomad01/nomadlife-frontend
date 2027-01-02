@@ -39,7 +39,7 @@ export default function GATracker({ measurementId }: { measurementId: string }) 
         },
       ]);
     }
-  }, [pathname, searchParams, gaMeasurementId]);
+  }, [pathname, searchParams, measurementId]);
 
   return null;
 }
