@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { trackContactClick } from "@/lib/analytics"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
@@ -46,6 +47,7 @@ export function SpaceBookingCard({
       onContactDirectly()
     } else {
       // Fallback contact logic
+      trackContactClick('contact_button', space)
       if (space.contact_phone) {
         window.open(`tel:${space.contact_phone}`, '_self')
       } else if (space.contact_email) {

@@ -1,5 +1,5 @@
 import { getEvents } from "@/app/actions"
-import { WHATSAPP_GROUP_URL } from "@/config/site"
+import WhatsAppGroupLink from "@/components/whatsapp-group-link"
 import { Button } from "@/components/ui/button"
 import EventsGrid from "./events-grid"
 
@@ -32,9 +32,9 @@ export default async function EventsSection({ className = "" }: EventsSectionPro
               We couldn&apos;t load events right now. Our WhatsApp group has the latest meetups.
             </p>
             <Button asChild variant="outline">
-              <a href={WHATSAPP_GROUP_URL} target="_blank" rel="noopener noreferrer">
+              <WhatsAppGroupLink from="events_section">
                 Join our WhatsApp group
-              </a>
+              </WhatsAppGroupLink>
             </Button>
           </div>
         ) : upcoming.length === 0 ? (
@@ -43,9 +43,9 @@ export default async function EventsSection({ className = "" }: EventsSectionPro
               No upcoming events right now. Join our WhatsApp group to hear about the next meetup.
             </p>
             <Button asChild variant="outline">
-              <a href={WHATSAPP_GROUP_URL} target="_blank" rel="noopener noreferrer">
+              <WhatsAppGroupLink from="events_section">
                 Join our WhatsApp group
-              </a>
+              </WhatsAppGroupLink>
             </Button>
           </div>
         ) : (

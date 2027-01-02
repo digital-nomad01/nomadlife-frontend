@@ -1,6 +1,7 @@
 "use client"
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
+import { trackListYourSpace, trackWhatsAppGroup } from "@/lib/analytics";
 import {
   CONTACT_EMAIL,
   LIST_YOUR_SPACE_MAILTO,
@@ -46,7 +47,7 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href={LIST_YOUR_SPACE_MAILTO} className="hover:text-white">
+              <a href={LIST_YOUR_SPACE_MAILTO} className="hover:text-white" onClick={() => trackListYourSpace("footer")}>
                 List Your Space
               </a>
             </li>
@@ -61,9 +62,10 @@ export default function Footer() {
                 variant="ghost"
                 size="sm"
                 className="text-gray-400 hover:text-white p-0"
-                onClick={() =>
+                onClick={() => {
+                  trackWhatsAppGroup("footer")
                   window.open(WHATSAPP_GROUP_URL, "_blank")
-                }
+                }}
               >
                 Join WhatsApp Group
               </Button>

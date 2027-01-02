@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import GATracker from "@/components/ga-tracker";
 import { Suspense } from "react";
+import { GA_MEASUREMENT_ID } from "@/config/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,7 +26,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  // Count visits only on the live site, so Vercel previews don't add test traffic.
+  const gaMeasurementId = process.env.VERCEL_ENV === "production" ? GA_MEASUREMENT_ID : undefined;
   return (
     <html lang="en">
       <body
@@ -46,7 +48,7 @@ export default function RootLayout({
         gtag('config', '${gaMeasurementId}', { page_path: window.location.pathname });
       `}
     </Script>
-    <Suspense fallback={null}><GATracker /></Suspense>
+    <Suspense fallback={null}><GATracker measurementId={gaMeasurementId} /></Suspense>
   </>
 ) : null}
         {children}

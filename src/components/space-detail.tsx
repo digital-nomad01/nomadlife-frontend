@@ -5,6 +5,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { LIST_YOUR_SPACE_MAILTO } from "@/config/site"
+import { trackContactClick, trackListYourSpace } from "@/lib/analytics"
+import ListingNeedQuestion from "./listing-need-question"
 import { Card } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import WeatherInfo from "./weather-info"
@@ -130,11 +132,10 @@ export default function SpaceDetail({ space }: SpaceDetailProps) {
     ...(space.images || [])
   ]
 
-  console.log(space)
-
   const primaryImage = allImages[selectedImageIndex] || allImages[0]
 
   const handleContactDirectly = () => {
+    trackContactClick('contact_button', space)
     if (space.contact_phone) {
       window.open(`tel:${space.contact_phone}`, '_self')
     } else if (space.contact_email) {
@@ -174,7 +175,7 @@ export default function SpaceDetail({ space }: SpaceDetailProps) {
             </div>
             <div className="flex items-center space-x-4">
               <Button asChild variant="ghost" className="text-gray-700">
-                <a href={LIST_YOUR_SPACE_MAILTO}>List Your Space</a>
+                <a href={LIST_YOUR_SPACE_MAILTO} onClick={() => trackListYourSpace('space_detail_header')}>List Your Space</a>
               </Button>
               <Button className="bg-coral-500 hover:bg-coral-600 text-white">Get Started</Button>
             </div>
@@ -274,6 +275,8 @@ export default function SpaceDetail({ space }: SpaceDetailProps) {
           </div>
           <p className="text-gray-700 text-lg leading-relaxed">{space.short_description}</p>
         </div>
+
+        <ListingNeedQuestion spaceId={String(space.id)} spaceName={space.name} />
 
         {/* Responsive Tabs */}
         <Tabs defaultValue="overview" className="w-full">
@@ -458,6 +461,7 @@ export default function SpaceDetail({ space }: SpaceDetailProps) {
                             variant="outline"
                             size="sm"
                             onClick={() => {
+                              trackContactClick('directions', space)
                               const mapsUrl = `https://www.google.com/maps?q=${space.latitude},${space.longitude}`
                               window.open(mapsUrl, '_blank')
                             }}
@@ -479,6 +483,7 @@ export default function SpaceDetail({ space }: SpaceDetailProps) {
                         <Phone className="h-4 w-4 text-gray-500 flex-shrink-0" />
                         <a 
                           href={`tel:${space.contact_phone}`} 
+                          onClick={() => trackContactClick('phone', space)}
                           className="text-coral-500 hover:underline break-all"
                         >
                           {space.contact_phone}
@@ -490,6 +495,7 @@ export default function SpaceDetail({ space }: SpaceDetailProps) {
                         <Mail className="h-4 w-4 text-gray-500 flex-shrink-0" />
                         <a 
                           href={`mailto:${space.contact_email}`} 
+                          onClick={() => trackContactClick('email', space)}
                           className="text-coral-500 hover:underline break-all"
                         >
                           {space.contact_email}
@@ -501,6 +507,7 @@ export default function SpaceDetail({ space }: SpaceDetailProps) {
                         <Globe className="h-4 w-4 text-gray-500 flex-shrink-0" />
                         <a 
                           href={space.website} 
+                          onClick={() => trackContactClick('website', space)}
                           target="_blank" 
                           rel="noopener noreferrer" 
                           className="text-coral-500 hover:underline break-all"
@@ -521,6 +528,7 @@ export default function SpaceDetail({ space }: SpaceDetailProps) {
                             <MessageCircle className="h-4 w-4 text-gray-500 flex-shrink-0" />
                             <a 
                               href={`https://wa.me/${space.whatsapp}`} 
+                          onClick={() => trackContactClick('whatsapp', space)}
                               target="_blank" 
                               rel="noopener noreferrer" 
                               className="text-coral-500 hover:underline"
@@ -534,6 +542,7 @@ export default function SpaceDetail({ space }: SpaceDetailProps) {
                             <Instagram className="h-4 w-4 text-gray-500 flex-shrink-0" />
                             <a 
                               href={space.instagram} 
+                          onClick={() => trackContactClick('instagram', space)}
                               target="_blank" 
                               rel="noopener noreferrer" 
                               className="text-coral-500 hover:underline"
@@ -547,6 +556,7 @@ export default function SpaceDetail({ space }: SpaceDetailProps) {
                             <Facebook className="h-4 w-4 text-gray-500 flex-shrink-0" />
                             <a 
                               href={space.facebook} 
+                          onClick={() => trackContactClick('facebook', space)}
                               target="_blank" 
                               rel="noopener noreferrer" 
                               className="text-coral-500 hover:underline"
@@ -573,6 +583,7 @@ export default function SpaceDetail({ space }: SpaceDetailProps) {
                           size="sm"
                           className="mt-2"
                           onClick={() => {
+                            trackContactClick('directions', space)
                             const mapsUrl = `https://www.google.com/maps?q=${space.latitude},${space.longitude}`
                             window.open(mapsUrl, '_blank')
                           }}

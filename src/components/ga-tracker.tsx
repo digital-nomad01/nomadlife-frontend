@@ -7,12 +7,12 @@ import { usePathname, useSearchParams } from 'next/navigation';
  * Google Analytics route change tracker for Next.js App Router.
  * Sends a GA4 config call on every pathname/searchParams change.
  */
-export default function GATracker() {
+export default function GATracker({ measurementId }: { measurementId: string }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+    const gaMeasurementId = measurementId;
     if (!gaMeasurementId) return;
 
     const search = searchParams?.toString();
@@ -39,7 +39,7 @@ export default function GATracker() {
         },
       ]);
     }
-  }, [pathname, searchParams]);
+  }, [pathname, searchParams, measurementId]);
 
   return null;
 }
