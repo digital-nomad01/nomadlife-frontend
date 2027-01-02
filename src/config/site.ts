@@ -61,3 +61,7 @@ export const LIST_YOUR_SPACE_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeU
 )}&body=${encodeURIComponent(LIST_YOUR_SPACE_BODY)}`
 
 export const SITE_URL = "https://nomadlife.live"
+
+// Google Analytics 4 Measurement ID for nomadlife.live (public, safe in code).
+// NEXT_PUBLIC_GA_MEASUREMENT_ID in Vercel overrides it if set.
+export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-6KJ4R571P5"
